@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @plugin "@tailwindcss/typography";
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/code/dist/*.js";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -125,4 +127,30 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* For Markdonw styling */
+[data-streamdown="code-block"] {
+  @apply bg-zinc-900 text-gray-400;
+}
+/* For Markdonw styling */
+[data-streamdown="code-block-header"] {
+  @apply text-gray-300;
+}
+/* For Markdonw styling */
+[data-streamdown="code-block-actions"] {
+  @apply bg-transparent border-none;
+}
+/* For Markdonw styling */
+
+[data-streamdown="code-block-actions"] > button {
+  @apply text-white hover:text-gray-300 transition-colors duration-200;
+}
+
+/* For Markdonw styling */
+[data-streamdown="code-block-body"] {
+  @apply bg-zinc-900 text-gray-400 border-none;
+}
+[data-streamdown="code-block-body"] {
+  max-height: 600px !important;
 }

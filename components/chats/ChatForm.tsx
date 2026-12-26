@@ -16,7 +16,9 @@ import SendMessageForm from "./SendMessageForm";
 import MessagesList from "./MessagesList";
 
 const ChatForm = () => {
-  const { status, messages, sendMessage, setMessages } = useChat();
+  const { status, messages, sendMessage, setMessages } = useChat({
+    experimental_throttle: 50, // redraw at most about 20 times a second
+  });
   const isBusy = status === "submitted" || status === "streaming";
   // Reset Chat
   const resetChat = () => setMessages([]);
@@ -26,7 +28,7 @@ const ChatForm = () => {
   return (
     <MessageScrollerProvider>
       <div className="relative flex flex-col w-full h-full items-center justify-center gap-4">
-        <Card className="h-140 w-full max-w-4xl gap-0">
+        <Card className="h-full w-full max-w-full gap-0">
           <CardHeader className="gap-1 border-b">
             <CardTitle>New Chat</CardTitle>
             <CardDescription>
