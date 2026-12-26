@@ -30,6 +30,7 @@ const SendMessageForm = ({
           placeholder="Enter Your Note..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
+          autoComplete="off"
         />
 
         <InputGroupAddon align="block-end" className="pt-1">

@@ -20,6 +20,10 @@ const MessagesList = ({
   isBusy: boolean;
   messages: UIMessage[];
 }) => {
+  console.log(
+    "messages",
+    messages.filter((message) => message.role !== "user"),
+  );
   return (
     <Fragment>
       {messages.length === 0 ? (
@@ -56,7 +60,10 @@ const MessagesList = ({
                       <Fragment>
                         {message.parts.map((part, i) =>
                           part.type === "text" ? (
-                            <MarkDownMessageBox key={i}>
+                            <MarkDownMessageBox
+                              key={i}
+                              isStreaming={part.state === "streaming"}
+                            >
                               {part.text}
                             </MarkDownMessageBox>
                           ) : null,
