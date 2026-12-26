@@ -11,6 +11,5 @@ export const POST = async (req: Request) => {
     system: "Your a learning assistant",
     messages: await convertToModelMessages(messages),
   });
-
   return results.toUIMessageStreamResponse();
 };
