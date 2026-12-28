@@ -1,0 +1,43 @@
+import { desc, eq } from "drizzle-orm";
+import { db } from "./index";
+import { chats, ChatType, messages } from "./schemas";
+import { UIMessage } from "ai";
+
+// load chats
+export const listChats = async (): Promise<ChatType[]> => {
+  return db.query.chats.findMany({ orderBy: desc(chats.createdAt) });
+};
+// create chat
+export const createChat = async (id: string) => {
+  await db.insert(chats).values({ id }).onConflictDoNothing();
+};
+// save title
+export const saveChatTitle = async (chatId: string, title: string) => {
+  await db.update(chats).set({ title }).where(eq(chats.id, chatId));
+};
+// save title
+export const pinChat = async (chatId: string, isPinned: boolean) => {
+  await db.update(chats).set({ isPinned }).where(eq(chats.id, chatId));
+};
+
+// save messages
+export const saveMessage = async (chatId: string, message: UIMessage) => {
+  await db
+    .insert(messages)
+    .values({
+      chatId,
+      parts: message.parts,
+      role: message.role,
+      id: message.id,
+    })
+    .onConflictDoNothing();
+};
+
+// load message
+
+export const loadMessages = async (chatId: string): Promise<UIMessage[]> => {
+  return db.query.messages.findMany({
+    where: eq(messages.chatId, chatId),
+    orderBy: desc(messages.createdAt),
+  });
+};
