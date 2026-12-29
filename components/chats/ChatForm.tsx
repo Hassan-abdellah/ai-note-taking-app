@@ -1,6 +1,6 @@
 "use client";
 
-import { useChat } from "@ai-sdk/react";
+import { UIMessage, useChat } from "@ai-sdk/react";
 import {
   Card,
   CardAction,
@@ -14,10 +14,24 @@ import { MessageScrollerProvider } from "@/components/ui/message-scroller";
 import ResetChatButton from "./ResetChatButton";
 import SendMessageForm from "./SendMessageForm";
 import MessagesList from "./MessagesList";
+import { DefaultChatTransport } from "ai";
 
-const ChatForm = () => {
+const ChatForm = ({
+  id,
+  initialMessages,
+}: {
+  id: string;
+  initialMessages: UIMessage[];
+}) => {
   const { status, messages, sendMessage, setMessages } = useChat({
+    id, // 1. give the chat its id
+    messages: initialMessages,
     experimental_throttle: 50, // redraw at most about 20 times a second
+    transport: new DefaultChatTransport({
+      prepareSendMessagesRequest: ({ id, messages }) => ({
+        body: { id, messages: messages.at(-1) }, // 2. sent to /api/chat
+      }),
+    }),
   });
   const isBusy = status === "submitted" || status === "streaming";
   // Reset Chat
