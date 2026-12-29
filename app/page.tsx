@@ -1,9 +1,11 @@
-import ChatForm from "@/components/chats/ChatForm";
+import NewChatButton from "@/components/chats/NewChatButton";
 
 const HomePage = () => {
   return (
     <section className="w-full h-screen">
-      <ChatForm />
+      <div className="flex justify-end">
+        <NewChatButton />
+      </div>
     </section>
   );
 };
