@@ -3,6 +3,7 @@ import { Roboto } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { clsx } from "cn";
+import { Toaster } from "@/components/ui/toast";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={clsx(`${roboto.variable}`, "h-full")}>
       <body>
         <TooltipProvider>{children}</TooltipProvider>
+        <Toaster />
       </body>
     </html>
   );

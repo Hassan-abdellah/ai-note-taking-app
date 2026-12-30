@@ -20,10 +20,7 @@ const MessagesList = ({
   isBusy: boolean;
   messages: UIMessage[];
 }) => {
-  console.log(
-    "messages",
-    messages.filter((message) => message.role !== "user"),
-  );
+  console.log("messages", messages);
   return (
     <Fragment>
       {messages.length === 0 ? (
@@ -75,7 +72,8 @@ const MessagesList = ({
               ))}
             </MessageScrollerContent>
           </MessageScrollerViewport>
-          <MessageScrollerButton />
+          {/* scroll to bottom button */}
+          <MessageScrollerButton className="rounded-full size-8 bg-gray-800 text-white cursor-pointer hover:bg-gray-700 hover:text-white" />
         </MessageScroller>
       )}
     </Fragment>

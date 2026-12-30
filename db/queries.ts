@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { db } from "./index";
 import { chats, ChatType, messages } from "./schemas";
 import { UIMessage } from "ai";
@@ -38,6 +38,6 @@ export const saveMessage = async (chatId: string, message: UIMessage) => {
 export const loadMessages = async (chatId: string): Promise<UIMessage[]> => {
   return db.query.messages.findMany({
     where: eq(messages.chatId, chatId),
-    orderBy: desc(messages.createdAt),
+    orderBy: asc(messages.createdAt),
   });
 };
