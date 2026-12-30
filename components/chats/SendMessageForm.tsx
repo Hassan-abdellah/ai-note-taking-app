@@ -25,7 +25,7 @@ const SendMessageForm = ({
   };
   return (
     <form onSubmit={handleFormSubmit} className="w-full">
-      <InputGroup>
+      <InputGroup className="bg-white">
         <InputGroupInput
           placeholder="Enter Your Note..."
           value={inputValue}

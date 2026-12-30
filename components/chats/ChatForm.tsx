@@ -11,10 +11,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { MessageScrollerProvider } from "@/components/ui/message-scroller";
+import { toast } from "@/components/ui/toast";
 import ResetChatButton from "./ResetChatButton";
 import SendMessageForm from "./SendMessageForm";
 import MessagesList from "./MessagesList";
 import { DefaultChatTransport } from "ai";
+import { useEffect } from "react";
 
 const ChatForm = ({
   id,
@@ -23,7 +25,7 @@ const ChatForm = ({
   id: string;
   initialMessages: UIMessage[];
 }) => {
-  const { status, messages, sendMessage, setMessages } = useChat({
+  const { status, messages, sendMessage, setMessages, error } = useChat({
     id, // 1. give the chat its id
     messages: initialMessages,
     experimental_throttle: 50, // redraw at most about 20 times a second
@@ -38,7 +40,12 @@ const ChatForm = ({
   const resetChat = () => setMessages([]);
   // send Message
   const handleSendMessage = (message: string) => sendMessage({ text: message });
-
+  // error
+  useEffect(() => {
+    if (error) {
+      toast.add({ type: "error", description: error?.message });
+    }
+  }, [error]);
   return (
     <MessageScrollerProvider>
       <div className="relative flex flex-col w-full h-full items-center justify-center gap-4">
