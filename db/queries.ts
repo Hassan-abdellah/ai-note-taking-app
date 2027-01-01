@@ -7,6 +7,16 @@ import { UIMessage } from "ai";
 export const listChats = async (): Promise<ChatType[]> => {
   return db.query.chats.findMany({ orderBy: desc(chats.createdAt) });
 };
+
+// load chat
+export const loadChat = async (
+  chatId: string,
+): Promise<ChatType | undefined> => {
+  return db.query.chats.findFirst({
+    where: eq(chats.id, chatId),
+  });
+};
+
 // create chat
 export const createChat = async (id: string) => {
   await db.insert(chats).values({ id }).onConflictDoNothing();

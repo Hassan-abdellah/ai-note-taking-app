@@ -12,18 +12,27 @@ import {
 import Link from "next/link";
 import { Suspense } from "react";
 import { Skeleton } from "../ui/skeleton";
+import ChatActionDropdown from "../chats/ChatActionDropdown";
 
 const ChatsList = async () => {
   await new Promise((resolve) => setTimeout(resolve, 3000)); // remove later
   const chats = await listChats();
   return chats.map((chat) => (
-    <SidebarMenuItem key={chat.id}>
+    <SidebarMenuItem
+      key={chat.id}
+      className="flex items-center justify-between hover:bg-dark-muted rounded-md"
+    >
       <SidebarMenuButton
-        className="hover:bg-dark-muted transition-colors duration-150 text-peach hover:text-peach text-lg"
+        className="hover:bg-transparent transition-colors duration-150 text-peach hover:text-peach text-lg"
         render={<Link href={`/chat/${chat.id}`}></Link>}
       >
         {chat.title}
       </SidebarMenuButton>
+      <ChatActionDropdown
+        id={chat.id}
+        title={chat.title}
+        isPinned={chat.isPinned}
+      />
     </SidebarMenuItem>
   ));
 };
