@@ -16,12 +16,17 @@ import SendMessageForm from "./SendMessageForm";
 import MessagesList from "./MessagesList";
 import { DefaultChatTransport } from "ai";
 import { useEffect } from "react";
+import ChatActionDropdown from "./ChatActionDropdown";
 
 const ChatForm = ({
   id,
+  title,
+  isPinned,
   initialMessages,
 }: {
   id: string;
+  title: string;
+  isPinned: boolean;
   initialMessages: UIMessage[];
 }) => {
   const { status, messages, sendMessage, setMessages, error } = useChat({
@@ -50,7 +55,10 @@ const ChatForm = ({
       <div className="relative flex flex-col w-full h-full items-center justify-center gap-4">
         <Card className="h-full w-full max-w-full gap-0 bg-dark border-none rounded-none">
           <CardHeader className="gap-1 border-b border-peach">
-            <CardTitle className="text-light-peach">New Chat</CardTitle>
+            <CardTitle className="text-light-peach flex items-center gap-2">
+              <span>New Chat</span>
+              <ChatActionDropdown id={id} title={title} isPinned={isPinned} />
+            </CardTitle>
             <CardAction>
               <ResetChatButton
                 isButtonDisabled={isBusy}
