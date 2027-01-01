@@ -1,8 +1,8 @@
-import { createChat, loadMessages, saveMessage } from "@/db/queries";
+import { createChat, listChats, loadMessages, saveMessage } from "@/db/queries";
 import { chatRequestSchema } from "@/schemas/model.schema";
 import { groq } from "@ai-sdk/groq";
 import { convertToModelMessages, generateId, streamText } from "ai";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 // Allow streaming responses up to 30 seconds
 export const maxDuration = 30;
@@ -40,4 +40,10 @@ export const POST = async (req: NextRequest) => {
       }
     },
   });
+};
+
+// list all the chats
+export const GET = async () => {
+  const chats = await listChats();
+  return NextResponse.json({ chats }, { status: 200 });
 };

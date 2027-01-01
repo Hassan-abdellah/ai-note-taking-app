@@ -20,7 +20,6 @@ const MessagesList = ({
   isBusy: boolean;
   messages: UIMessage[];
 }) => {
-  console.log("messages", messages);
   return (
     <Fragment>
       {messages.length === 0 ? (

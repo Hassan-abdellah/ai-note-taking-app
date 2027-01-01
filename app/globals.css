@@ -49,11 +49,22 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* custom color palette */
+  --color-dark: #222831;
+  --color-dark-muted: #393e46;
+  --color-navy: #1a1d46;
+  --color-navy-purple: #3b3b5e;
+  --color-peach: #d5b0b0;
+  --color-light-peach: #eecac1;
+  --color-teal: #00adb5;
+  --color-mint: #b9e4e8;
+  --color-gray: #eeeeee;
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: var(--color-dark);
+  --foreground: var(--color-dark);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -76,18 +87,18 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar: var(--color-dark);
+  --sidebar-foreground: var(--color-peach);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-border: var(--color-light-peach);
+  --sidebar-ring: var(--color-light-peach);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: var(--color-dark);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
