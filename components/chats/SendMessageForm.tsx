@@ -41,7 +41,7 @@ const SendMessageForm = ({
             variant="default"
             size="icon-sm"
             disabled={isBusy}
-            className="ml-auto cursor-pointer"
+            className="ml-auto cursor-pointer bg-peach hover:bg-light-peach text-white"
           >
             <ArrowUpIcon />
             <span className="sr-only">Send</span>

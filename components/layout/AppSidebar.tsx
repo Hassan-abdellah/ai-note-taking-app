@@ -1,0 +1,64 @@
+import { listChats } from "@/db/queries";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "../ui/sidebar";
+import Link from "next/link";
+import { Suspense } from "react";
+import { Skeleton } from "../ui/skeleton";
+
+const ChatsList = async () => {
+  await new Promise((resolve) => setTimeout(resolve, 3000)); // remove later
+  const chats = await listChats();
+  return chats.map((chat) => (
+    <SidebarMenuItem key={chat.id}>
+      <SidebarMenuButton
+        className="hover:bg-dark-muted transition-colors duration-150 text-peach hover:text-peach text-lg"
+        render={<Link href={`/chat/${chat.id}`}></Link>}
+      >
+        {chat.title}
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  ));
+};
+
+const ChatListLoader = () => {
+  return (
+    <div className="space-y-4">
+      {Array.from({ length: 10 }).map((_, index) => (
+        <SidebarMenuItem key={index}>
+          <Skeleton className="bg-dark-muted h-6 w-full rounded-md" />
+        </SidebarMenuItem>
+      ))}
+    </div>
+  );
+};
+const AppSidebar = () => {
+  return (
+    <Sidebar className="border-peach">
+      <SidebarHeader>
+        <Link href="/" className="text-xl">
+          AI Note APP
+        </Link>
+      </SidebarHeader>
+      <SidebarContent className="mt-6">
+        <SidebarGroup>
+          <SidebarMenu>
+            <Suspense fallback={<ChatListLoader />}>
+              <ChatsList />
+            </Suspense>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter />
+    </Sidebar>
+  );
+};
+
+export default AppSidebar;

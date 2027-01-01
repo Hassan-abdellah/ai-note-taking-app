@@ -5,6 +5,8 @@ import { Suspense } from "react";
 
 const ChatLoader = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
+  await new Promise((resolve) => setTimeout(resolve, 3000)); // remove later
+
   const initialMessages = await loadMessages(id);
   return <ChatForm key={id} id={id} initialMessages={initialMessages} />;
 };

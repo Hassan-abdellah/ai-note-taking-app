@@ -19,12 +19,13 @@ const ResetChatButton = ({
             aria-label="Reset conversation"
             onClick={resetChat}
             disabled={isButtonDisabled}
+            className="cursor-pointer border-gray text-gray hover:bg-gray hover:text-dark"
           >
             <RotateCwIcon />
           </Button>
         }
       />
-      <TooltipContent>
+      <TooltipContent className="bg-gray text-dark">
         <p>Reset</p>
       </TooltipContent>
     </Tooltip>

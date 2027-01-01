@@ -5,7 +5,6 @@ import {
   Card,
   CardAction,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -49,12 +48,9 @@ const ChatForm = ({
   return (
     <MessageScrollerProvider>
       <div className="relative flex flex-col w-full h-full items-center justify-center gap-4">
-        <Card className="h-full w-full max-w-full gap-0">
-          <CardHeader className="gap-1 border-b">
-            <CardTitle>New Chat</CardTitle>
-            <CardDescription>
-              How can I Assist you in your studing or learning?
-            </CardDescription>
+        <Card className="h-full w-full max-w-full gap-0 bg-dark border-none rounded-none">
+          <CardHeader className="gap-1 border-b border-peach">
+            <CardTitle className="text-light-peach">New Chat</CardTitle>
             <CardAction>
               <ResetChatButton
                 isButtonDisabled={isBusy}
@@ -68,7 +64,7 @@ const ChatForm = ({
           </CardContent>
 
           {/* Sending form */}
-          <CardFooter className="flex-col gap-2">
+          <CardFooter className="flex-col gap-2 bg-dark border-peach">
             <SendMessageForm
               isBusy={isBusy}
               handleSendMessage={handleSendMessage}
