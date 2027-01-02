@@ -4,8 +4,9 @@ import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { clsx } from "cn";
 import { Toaster } from "@/components/ui/toast";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/AppSidebar";
+import CustomSidebarToggle from "@/components/layout/CustomSidebarToggle";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SidebarProvider>
             <AppSidebar />
             <main className="flex-1 min-w-0 bg-dark">
-              <SidebarTrigger className="cursor-pointer text-white" />
+              <CustomSidebarToggle />
               {children}
             </main>
           </SidebarProvider>

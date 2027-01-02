@@ -25,11 +25,12 @@ const SendMessageForm = ({
   };
   return (
     <form onSubmit={handleFormSubmit} className="w-full">
-      <InputGroup className="bg-white">
+      <InputGroup className="bg-dark-muted has-[[data-slot=input-group-control]:focus-visible]:ring-peach">
         <InputGroupInput
           placeholder="Enter Your Note..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
+          className="text-gray placeholder:text-gray"
           autoComplete="off"
         />
 

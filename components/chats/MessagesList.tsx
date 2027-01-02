@@ -36,6 +36,7 @@ const MessagesList = ({
                   key={message.id}
                   messageId={message.id}
                   scrollAnchor={message.role === "user"}
+                  className="text-white"
                 >
                   <Fragment>
                     {message.role === "user" ? (
@@ -44,8 +45,10 @@ const MessagesList = ({
                           part.type === "text" ? (
                             <Message key={i}>
                               <MessageContent>
-                                <Bubble align="end">
-                                  <BubbleContent>{part.text}</BubbleContent>
+                                <Bubble align="end" variant="muted">
+                                  <BubbleContent className="text-white">
+                                    {part.text}
+                                  </BubbleContent>
                                 </Bubble>
                               </MessageContent>
                             </Message>
@@ -72,7 +75,7 @@ const MessagesList = ({
             </MessageScrollerContent>
           </MessageScrollerViewport>
           {/* scroll to bottom button */}
-          <MessageScrollerButton className="rounded-full size-8 bg-gray-800 text-white cursor-pointer hover:bg-gray-700 hover:text-white" />
+          <MessageScrollerButton className="rounded-full size-8 bg-dark-muted text-white cursor-pointer hover:bg-peach hover:border-peach hover:text-white" />
         </MessageScroller>
       )}
     </Fragment>
