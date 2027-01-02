@@ -28,11 +28,8 @@ const ChatActionDropdown = ({
     startTransition(async () => {
       const next = !pinned;
       setOptimisticPinned(next);
-      try {
-        await pinChatActions(id, next);
-      } catch (error) {
-        toast.add({ type: "error", description: "Error happened" });
-      }
+      const { error } = await pinChatActions(id, next);
+      if (error) toast.add({ type: "error", description: error });
     });
   };
   return (

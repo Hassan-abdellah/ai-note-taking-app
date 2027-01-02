@@ -11,7 +11,7 @@ const NewChatButton = () => {
     <Button
       type="button"
       onClick={() => router.push(`/chat/${crypto.randomUUID()}`)}
-      className="flex items-center gap-2 cursor-pointer"
+      className="flex items-center justify-start gap-2 cursor-pointer w-full bg-transparent hover:bg-dark-muted px-1"
     >
       <PlusIcon />
       <span>New Chat</span>

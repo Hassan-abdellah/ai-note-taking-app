@@ -17,6 +17,8 @@ import MessagesList from "./MessagesList";
 import { DefaultChatTransport } from "ai";
 import { useEffect } from "react";
 import ChatActionDropdown from "./ChatActionDropdown";
+import { useSidebarState } from "@/hooks/useSidebarState";
+import { clsx } from "cn";
 
 const ChatForm = ({
   id,
@@ -29,6 +31,7 @@ const ChatForm = ({
   isPinned: boolean;
   initialMessages: UIMessage[];
 }) => {
+  const { isCustomToggles } = useSidebarState();
   const { status, messages, sendMessage, setMessages, error } = useChat({
     id, // 1. give the chat its id
     messages: initialMessages,
@@ -55,7 +58,11 @@ const ChatForm = ({
       <div className="relative flex flex-col w-full h-full items-center justify-center gap-4">
         <Card className="h-full w-full max-w-full gap-0 bg-dark border-none rounded-none">
           <CardHeader className="gap-1 border-b border-peach">
-            <CardTitle className="text-light-peach flex items-center gap-2">
+            <CardTitle
+              className={clsx("text-light-peach flex items-center gap-2", {
+                "pl-4": isCustomToggles,
+              })}
+            >
               <span>New Chat</span>
               <ChatActionDropdown id={id} title={title} isPinned={isPinned} />
             </CardTitle>

@@ -27,7 +27,12 @@ export const saveChatTitle = async (chatId: string, title: string) => {
 };
 // save title
 export const pinChat = async (chatId: string, isPinned: boolean) => {
-  await db.update(chats).set({ isPinned }).where(eq(chats.id, chatId));
+  const chatUpdated = await db
+    .update(chats)
+    .set({ isPinned })
+    .where(eq(chats.id, chatId))
+    .returning({ id: chats.id });
+  return chatUpdated.length > 0;
 };
 
 // save messages
