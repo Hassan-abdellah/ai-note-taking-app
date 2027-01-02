@@ -12,7 +12,6 @@ const ChatPageSkeleton = () => {
       <Card className="h-full w-full max-w-full bg-dark border-none rounded-none">
         <CardHeader className="border-b border-peach">
           <Skeleton className="bg-dark-muted h-4 w-2/3" />
-          <Skeleton className="bg-dark-muted h-4 w-1/2" />
         </CardHeader>
         <CardContent>
           <Skeleton className="bg-dark-muted aspect-video w-full" />

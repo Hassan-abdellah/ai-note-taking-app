@@ -63,7 +63,7 @@ const ChatForm = ({
                 "pl-4": isCustomToggles,
               })}
             >
-              <span>New Chat</span>
+              <span>{title ?? "New Chat"}</span>
               <ChatActionDropdown id={id} title={title} isPinned={isPinned} />
             </CardTitle>
             <CardAction>

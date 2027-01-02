@@ -23,7 +23,12 @@ export const createChat = async (id: string) => {
 };
 // save title
 export const saveChatTitle = async (chatId: string, title: string) => {
-  await db.update(chats).set({ title }).where(eq(chats.id, chatId));
+  const chatUpdated = await db
+    .update(chats)
+    .set({ title })
+    .where(eq(chats.id, chatId))
+    .returning({ id: chats.id });
+  return chatUpdated.length > 0;
 };
 // save title
 export const pinChat = async (chatId: string, isPinned: boolean) => {
@@ -33,6 +38,14 @@ export const pinChat = async (chatId: string, isPinned: boolean) => {
     .where(eq(chats.id, chatId))
     .returning({ id: chats.id });
   return chatUpdated.length > 0;
+};
+// delete chat
+export const deleteChat = async (chatId: string) => {
+  const chatDeleted = await db
+    .delete(chats)
+    .where(eq(chats.id, chatId))
+    .returning({ id: chats.id });
+  return chatDeleted.length > 0;
 };
 
 // save messages
