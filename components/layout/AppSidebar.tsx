@@ -15,6 +15,7 @@ import { Suspense } from "react";
 import { Skeleton } from "../ui/skeleton";
 import ChatActionDropdown from "../chats/ChatActionDropdown";
 import NewChatButton from "../chats/NewChatButton";
+import { MessageCircle } from "lucide-react";
 
 const ChatsList = async () => {
   await new Promise((resolve) => setTimeout(resolve, 3000)); // remove later
@@ -28,7 +29,8 @@ const ChatsList = async () => {
         className="hover:bg-transparent transition-colors duration-150 text-peach hover:text-peach text-lg"
         render={<Link href={`/chat/${chat.id}`}></Link>}
       >
-        {chat.title}
+        <MessageCircle />
+        <span>{chat.title}</span>
       </SidebarMenuButton>
       <ChatActionDropdown
         id={chat.id}
@@ -70,7 +72,7 @@ const AppSidebar = () => {
 
         {/* Chats */}
         <SidebarGroup>
-          <SidebarMenu>
+          <SidebarMenu className="space-y-3">
             <Suspense fallback={<ChatListLoader />}>
               <ChatsList />
             </Suspense>
